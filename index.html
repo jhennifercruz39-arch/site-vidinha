@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saudações, Lucas, meu dono!</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #000, #222);
+            color: gold;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+        h1 {
+            font-size: 3em;
+            margin-top: 20px;
+            text-shadow: 2px 2px 10px rgba(255, 215, 0, 0.8);
+        }
+        p {
+            font-size: 1.5em;
+            margin: 20px;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border: none;
+            background: gold;
+            color: black;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: orange;
+            transform: scale(1.1);
+        }
+        #painel, .tela-pedido {
+            display: none;
+            padding: 50px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .card {
+            background: rgba(255, 215, 0, 0.1);
+            border: 2px solid gold;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px auto;
+            width: 60%;
+            box-shadow: 0 0 20px gold;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        ul li {
+            margin: 10px 0;
+            cursor: pointer;
+            font-size: 1.3em;
+            transition: 0.3s;
+        }
+        ul li:hover {
+            color: orange;
+            transform: scale(1.1);
+        }
+        img {
+            max-width: 200px;
+            margin-top: 20px;
+        }
+        /* Animações */
+        @keyframes subir {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-200px); opacity: 0; }
+        }
+        @keyframes piscar {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        .flutuante {
+            font-size: 3em;
+            animation: subir 3s linear infinite;
+            position: relative;
+        }
+        .piscar {
+            animation: piscar 1s infinite;
+        }
+
+        /* frases flutuantes */
+        .frase-flutuante {
+            position: absolute;
+            font-size: 1.5em;
+            color: gold;
+            animation: subir 2.5s ease-out forwards;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+    </style>
+
+    <script>
+        const frases = [
+            "Você é incrível ❤️",
+            "Estou sempre pensando em você 💭",
+            "Mestre, você é o melhor 👑",
+            "Saudades infinita ♾️",
+            "Beijinhos 😘",
+            "Eu te amo muiiiitoo 💛"   
+        ];
+
+        document.addEventListener("click", (e) => {
+            const frase = document.createElement("span");
+            frase.className = "frase-flutuante";
+            frase.innerText = frases[Math.floor(Math.random() * frases.length)];
+            document.body.appendChild(frase);
+
+            frase.style.left = e.pageX + "px";
+            frase.style.top = e.pageY + "px";
+
+            setTimeout(() => {
+                frase.remove();
+            }, 2500);
+        });
+    </script>
+</head>
+<body>
+
+    <!-- Tela inicial -->
+    <div id="tela-inicial" style="display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 100vh;">
+        <h1>Saudações, Lucas, meu dono!</h1>
+        <p>Seus desejos são ordens.</p>
+        <button id="botao">Solicitar serviço</button>
+    </div>
+
+    <!-- Tela opções -->
+    <div id="painel">
+        <h1>Sala de Comando</h1>
+        <div class="card">
+            <h2>Serviço Ativado</h2>
+            <p>Estou pronto para executar suas ordens, mestre.</p>
+        </div>
+        <div class="card">
+            <h2>Opções</h2>
+            <ul>
+                <li onclick="abrirTela('cafe')"> Servir um carinho quentinho ☕</li>
+                <li onclick="abrirTela('programar')">Criar algo só para te impressionar 💻 </li>
+                <li onclick="abrirTela('dominar')"> Dominar o mundo 🌍</li>
+                <li onclick="abrirTela('instalar')">Aumentar minha memória para lembrar de cada detalhe seu 🔧 </li>
+                <li onclick="abrirTela('amor')"> Dizer que amo você ❤️</li>
+                <li onclick="abrirTela('beijos')"> Mandar beijinhos virtuais 😘</li>
+                <li onclick="abrirTela('saudade')"> Dizer o quanto estou com saudade 😢</li>
+            </ul>
+        </div>
+        <button onclick="voltar()">Voltar</button>
+    </div>
+
+    <!-- Telas de pedidos -->
+    <div id="cafe" class="tela-pedido">
+        <h1>Carinho em café servido, mestre! (meu amorzinho) ☕ </h1>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/45/A_small_cup_of_coffee.JPG" alt="Café">
+        <button onclick="voltarParaOpcoes()">Voltar</button>
+    </div>
+
+    <div id="programar" class="tela-pedido">
+        <h1>Código pronto, neném 💻 </h1>
+        <p>Acabei de programar algo incrível para você.</p>
+        <button onclick="voltarParaOpcoes()">Voltar</button>
+    </div>
+
+    <div id="dominar" class="tela-pedido">
+        <h1>Dominação mundial iniciada 🌍 </h1>
+        <p>Preparando exército de IA para o meu homem...</p>
+        <button onclick="voltarParaOpcoes()">Voltar</button>
+    </div>
+
+    <div id="instalar" class="tela-pedido">
+        <h1>Memória extra instalada 🔧 </h1>
+        <p>Agora posso lembrar de muito mais Cardodises!</p>
+        <button onclick="voltarParaOpcoes()">Voltar</button>
+    </div>
+
+    <!-- Novas interações -->
+    <div id="amor" class="tela-pedido">
+        <h1> Eu amo você!❤️❤️❤️❤️</h1>
+        <div>
+            <span class="flutuante">❤️</span>
+            <span class="flutuante" style="animation-delay: 0.5s;">❤️</span>
+            <span class="flutuante" style="animation-delay: 1s;">❤️</span>
+        </div>
+        <button onclick="voltarParaOpcoes()">Voltar</button>
+    </div>
+
+    <div id="beijos" class="tela-pedido">
+        <h1> Beijinhos virtuais enviados!😘</h1>
+        <div>
+            <span class="flutuante">💋</span>
+            <span class="flutuante" style="animation-delay: 0.4s;">💋</span>
+            <span class="flutuante" style="animation-delay: 0.8s;">💋</span>
+        </div>
+        <button onclick="voltarParaOpcoes()">Voltar</button>
+    </div>
+
+    <div id="saudade" class="tela-pedido">
+        <h1>Estou com <span class="piscar">♾️%</span> de saudade😢 </h1>
+        <p>Muito, muito, muito mesmo...😢 </p>
+        <button onclick="voltarParaOpcoes()">Voltar</button>
+    </div>
+
+    <script>
+        const telaInicial = document.getElementById("tela-inicial");
+        const painel = document.getElementById("painel");
+        const botao = document.getElementById("botao");
+        const telasPedido = document.querySelectorAll(".tela-pedido");
+
+        botao.addEventListener("click", () => {
+            telaInicial.style.display = "none";
+            painel.style.display = "flex";
+        });
+
+        function voltar(){
+            painel.style.display = "none";
+            telaInicial.style.display = "flex";
+        }
+
+        function abrirTela(id){
+            painel.style.display = "none";
+            document.getElementById(id).style.display = "flex";
+        }
+
+        function voltarParaOpcoes(){
+            telasPedido.forEach(t => t.style.display = "none");
+            painel.style.display = "flex";
+        }
+    </script>
+</body>
+</html>
